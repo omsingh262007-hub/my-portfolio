@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guess the Number | Om Singh</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#08111f,#172b45);font-family:Arial;color:#fff;padding:18px}
+.card{width:min(430px,100%);background:#111f33;padding:28px;border-radius:18px;border:1px solid #38506b;text-align:center}
+h1{color:#53d6c5}p{color:#bdcce0;line-height:1.5}
+input{width:100%;padding:14px;border-radius:9px;border:0;font-size:18px;margin:10px 0;background:#07121d;color:white}
+button{padding:12px 20px;border:0;border-radius:9px;background:#53d6c5;color:#07121d;font-weight:bold;font-size:16px;cursor:pointer;margin:5px}
+#message{min-height:28px;font-weight:bold;color:#53d6c5}
+a{display:block;color:#53d6c5;margin-top:20px}
+</style></head><body><main class="card"><h1>Number Guessing Game</h1><p>I have selected a number between 1 and 100. Can you guess it?</p>
+<input id="guess" type="number" min="1" max="100" placeholder="Enter your guess">
+<button onclick="checkGuess()">Submit Guess</button><button onclick="newGame()">New Game</button>
+<p id="message">You have 7 attempts. Good luck!</p><p id="attempts">Attempts left: 7</p>
+<a href="index.html">← Back to Portfolio</a></main>
+<script>
+let secret,remaining;
+const msg=document.getElementById('message'),input=document.getElementById('guess'),left=document.getElementById('attempts');
+function newGame(){secret=Math.floor(Math.random()*100)+1;remaining=7;input.value='';input.disabled=false;msg.textContent='New game started. Guess a number!';left.textContent='Attempts left: 7'}
+function checkGuess(){let n=Number(input.value);if(!input.value||n<1||n>100||!Number.isInteger(n)){msg.textContent='Please enter a whole number from 1 to 100.';return}
+remaining--;if(n===secret){msg.textContent='Correct! You won. Great job!';input.disabled=true}else if(remaining===0){msg.textContent='Game over! The number was '+secret+'.';input.disabled=true}else{msg.textContent=n<secret?'Too low. Try a bigger number!':'Too high. Try a smaller number!'}left.textContent='Attempts left: '+remaining;input.value='';}
+input.addEventListener('keydown',e=>{if(e.key==='Enter')checkGuess()});newGame();
+</script></body></html>
